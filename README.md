@@ -1,86 +1,51 @@
 # ISL Connect
 
-A real-time Indian Sign Language recognition system using AI.
+Practise Indian Sign Language letters and numbers with a webcam. Keep the reference chart beside the camera to compare your hand shape with the sign you’re learning.
 
-## Features
+[Open ISL Connect](https://sign-language-learner-de.web.app/) · [Practice screen](src/components/pages/PracticePage.tsx) · [Prediction API](backend/isl_api.py)
 
-- Real-time hand gesture detection
-- ISL alphabet and number recognition
-- Confidence scoring
-- Smoothed live predictions
-- ISL reference chart
+Sign in and allow camera access to practise. In Challenge Mode, hold the target sign until the border turns green. Visit [Achievements](src/components/pages/AchievementsPage.tsx) to see your practice milestones.
 
-## Tech Stack
+## How recognition works
 
-- Frontend: React + TypeScript
-- Backend: Flask
-- ML Model: Ensemble classifier trained on MediaPipe hand landmarks
-- Hand Tracking: MediaPipe
+1. MediaPipe extracts hand landmarks from webcam frames.
+2. The React and TypeScript frontend sends landmark values to the Flask API.
+3. The ensemble classifier scores possible signs. If the two leading scores are too close, the API can withhold the prediction.
+4. Smoothing across frames helps keep the displayed sign steady.
+
+The current model recognises individual signs. Full sentences are a future goal.
 
 ## Demo
 
-<img width="1919" height="1078" alt="image" src="https://github.com/user-attachments/assets/27765e12-9623-4477-ae10-319565437973" />
-<img width="1919" height="1079" alt="Screenshot 2026-03-24 174218" src="https://github.com/user-attachments/assets/a1c96ea8-e67c-4ace-aecd-dfe419800f94" />
-<img width="1913" height="938" alt="image" src="https://github.com/user-attachments/assets/fdde3d67-4fb8-41ca-b847-795fc8209464" />
+![ISL Connect screenshot 1](https://github.com/user-attachments/assets/27765e12-9623-4477-ae10-319565437973)
+![ISL Connect screenshot 2](https://github.com/user-attachments/assets/a1c96ea8-e67c-4ace-aecd-dfe419800f94)
+![ISL Connect screenshot 3](https://github.com/user-attachments/assets/fdde3d67-4fb8-41ca-b847-795fc8209464)
 
-## How to Run
+## Run locally
 
-### Backend Setup
+From the repository root in PowerShell, start the API with the included model files. Set the port explicitly to match the frontend configuration below.
 
 ```powershell
 cd backend
 py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:PORT = "5000"
+.\.venv\Scripts\python.exe isl_api.py
 ```
 
-If PowerShell blocks activation, run this once in the current terminal and try again:
+Check [API health](http://127.0.0.1:5000/health) for `model_loaded`. To retrain, stop the server and run `.\.venv\Scripts\python.exe train_model.py` from the backend directory. This regenerates `isl_model.pkl` and `label_encoder.pkl`. Restart the API afterwards.
+
+In a second terminal at the repository root, copy `.env.example` to `.env` if needed. Fill in the Firebase web app settings and set `VITE_API_BASE_URL=http://127.0.0.1:5000`.
 
 ```powershell
-Set-ExecutionPolicy -Scope Process Bypass
-```
-
-### Train the Model
-
-```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-python train_model.py
-```
-
-This writes:
-
-- `backend/isl_model.pkl`
-- `backend/label_encoder.pkl`
-
-### Start the Backend API
-
-```powershell
-cd backend
-.\.venv\Scripts\Activate.ps1
-python isl_api.py
-```
-
-The API will be available at `http://127.0.0.1:5000`.
-
-### Frontend
-
-```powershell
-npm install
-npm run dev
-```
-
-If `npm` is blocked by PowerShell script policy, use:
-
-```powershell
+npm.cmd install
 npm.cmd run dev
 ```
 
-Before starting the frontend, create a `.env` file from `.env.example` and paste your Firebase Web App config into it. The app validates these values at startup so missing or placeholder keys are caught before Firebase Auth initializes.
+Open the local URL printed by Vite.
 
-## Future Improvements
+## Future improvements
 
-- Better model accuracy
-- Full sentence recognition
-- Mobile support
+- Improve model accuracy
+- Recognise full sentences
+- Add mobile support
