@@ -1,5 +1,7 @@
 # ISL Connect
 
+`Python` `MediaPipe` `scikit-learn` `Flask` `React` `TypeScript`
+
 Practise Indian Sign Language letters and numbers with a webcam. Keep the reference chart beside the camera to compare your hand shape with the sign you’re learning.
 
 [Open ISL Connect](https://sign-language-learner-de.web.app/) · [Practice screen](src/components/pages/PracticePage.tsx) · [Prediction API](backend/isl_api.py)
@@ -10,10 +12,12 @@ Sign in and allow camera access to practise. In Challenge Mode, hold the target 
 
 1. MediaPipe extracts hand landmarks from webcam frames.
 2. The React and TypeScript frontend sends landmark values to the Flask API.
-3. The ensemble classifier scores possible signs. If the two leading scores are too close, the API can withhold the prediction.
+3. The classifier scores possible signs. If the two leading scores are too close, the API can withhold the prediction.
 4. Smoothing across frames helps keep the displayed sign steady.
 
 The current model recognises individual signs. Full sentences are a future goal.
+
+The [Python training script](backend/train_model.py) balances the training data and adds small variations to simulate webcam noise. It then scales the features and trains a scikit-learn neural network (`MLPClassifier`). See [how the hand features are calculated](backend/model_utils.py).
 
 ## Demo
 
