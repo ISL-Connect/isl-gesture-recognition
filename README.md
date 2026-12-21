@@ -1,6 +1,13 @@
-# ISL Connect
+## About the Project
 
-A real-time Indian Sign Language recognition system using AI.
+ISL Connect is an team project designed to make
+Indian Sign Language learning more accessible through
+interactive learning and real-time gesture recognition.
+
+The project aims to promote inclusive communication
+and bridge communication gaps.
+
+🌐 [Live Demo](https://sign-language-learner-de.web.app/)
 
 ## Features
 
@@ -12,10 +19,12 @@ A real-time Indian Sign Language recognition system using AI.
 
 ## Tech Stack
 
-- Frontend: React + TypeScript
-- Backend: Flask
-- ML Model: Ensemble classifier trained on MediaPipe hand landmarks
+- Frontend: React, TypeScript, Tailwind CSS
+- Backend: Python, Flask
+- ML Model: Multi-Layer Perceptron (MLP)
 - Hand Tracking: MediaPipe
+- Authentication: Firebase Authentication
+- Hosting: Firebase Hosting
 
 ## Demo
 
@@ -84,3 +93,13 @@ Before starting the frontend, create a `.env` file from `.env.example` and paste
 - Better model accuracy
 - Full sentence recognition
 - Mobile support
+
+## Contributors
+
+- [Prem Fenil Panchal](https://github.com/Prem-3115)
+- [Shreyank D. Parmar](https://github.com/Shreyank5478)
+
+## Acknowledgements
+
+This project was developed collaboratively with the
+assistance of generative AI tools.
